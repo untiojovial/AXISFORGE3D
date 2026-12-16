@@ -118,11 +118,12 @@ def dev(res, M, out):
         M(f'cross{nm}', f"{x['ratio']:.2f}"); M(f'cross{nm}CI', ci(x['ci95'], 1, 2))
         M(f'cross{nm}Viable', cr['grippers'][g]['viable_parts'])
     M('devPoneRatio', f"{pw['N_F']['P1: Joint N_F < M0 (one-sided Wilcoxon, Holm step 0.025/3)']['development_ratio']:.2f}")
+    M('devPoneReduction', f"{100*(1-pw['N_F']['P1: Joint N_F < M0 (one-sided Wilcoxon, Holm step 0.025/3)']['development_ratio']):.0f}")
     M('powerPtwo', pw['non_inferiority']['Joint non-inferior to M0, robustness (v3), margin 5 pp']['power']['one-sided 0.025/3 (Holm, family of 3)']['200'])
     # table: development methods
     rows = []
-    for m, lab in (('M0', 'M0 original planner'), ('M1', 'M1 learned $P(F)$'), ('M4', 'M4 $\\tilde p^{0.8} Q_{cen}^{0.2}$'),
-                   ('M9', 'M9 $\\tilde p\\,P(H|F)$'), ('Joint', 'FORTIS-R Joint')):
+    for m, lab in (('M0', 'M0 original planner'), ('M1', 'M1 learned $\\tilde p$'), ('M4', 'M4 $\\tilde p^{0.8} c^{0.2}$'),
+                   ('M9', 'M9 $\\tilde p\\,h$'), ('Joint', 'FORTIS-R Joint')):
         nf = nt['methods']['M1']['N_F_M0_gmean'] if m == 'M0' else nt['methods'][m]['N_F_gmean']
         rows.append(f"{lab} & {nf:.2f} & {pct(pv['rates_v3'][m]['robust'])} & {pct(pv['rates_v3'][m]['load'])} & "
                     f"{pct(pv['rates_v2'][m]['robust'])} & {pct(pv['rates_v2'][m]['load'])} \\\\")
@@ -165,6 +166,9 @@ def confirmation(res, M, out):
     pr = S['primary']
     k1, k2, k3 = (next(k for k in pr if k.startswith(x)) for x in ('P1', 'P2', 'P3'))
     M('confPoneRatio', f"{pr[k1]['ratio']:.3f}"); M('confPoneCI', ci(pr[k1]['ci95'])); M('confPoneHolm', pval(pr[k1]['holm_p']))
+    # The same effect as a percentage reduction, for the abstract and the prose (ratio 0.61 -> 39% fewer).
+    M('confPoneReduction', f"{100*(1-pr[k1]['ratio']):.0f}")
+    M('confPoneReductionCI', f"{100*(1-pr[k1]['ci95'][1]):.0f}--{100*(1-pr[k1]['ci95'][0]):.0f}")
     M('confPoneVerdict', 'supported' if pr[k1]['supported'] else 'not supported')
     M('confPtwoDiff', f"{100*pr[k2]['difference']:+.1f}"); M('confPtwoCI', ci(pr[k2]['ci95'], 100, 1))
     M('confPtwoLower', f"{100*pr[k2]['lower_97_5']:+.1f}"); M('confPtwoHolm', f"{pr[k2]['holm_p']:.2g}")

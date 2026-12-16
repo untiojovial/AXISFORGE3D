@@ -3,6 +3,14 @@
 Research history of AxisForge3D's learned grasp-candidate ordering. Engineering history is in Git. Every
 result listed here stays in the repository unchanged, negative ones included.
 
+## Desk rejection and presentation revision (2026-12-16)
+
+*Intelligent Service Robotics* declined the manuscript without review on presentation grounds: unexplained
+expressions and numbers in the abstract and unusual notation in the equations. The abstract was rewritten
+without formulas, the notation of Eqs. (1)-(3) was defined and made consistent, and effects are reported as
+percentage reductions with named confidence intervals (new generated macros; no result changed). Details in
+`publication/intelligent_service_robotics/REVISION_NOTES.md`.
+
 ## Repository renamed (2026-11-27)
 
 The GitHub repository was renamed from `untiojovial/Colegio-Rumareda` to `untiojovial/AXISFORGE3D` after the

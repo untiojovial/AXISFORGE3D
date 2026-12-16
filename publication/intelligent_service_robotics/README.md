@@ -1,6 +1,6 @@
 # Manuscript package — Intelligent Service Robotics (Springer)
 
-**Status: submitted.** Submitted by the author to *Intelligent Service Robotics* through Editorial Manager on 27 November 2026 (double-blind review, subscription route, no APC). The manuscript number is not recorded in this public repository.
+**Status: rejected without review (desk rejection), presentation revised.** Submitted by the author to *Intelligent Service Robotics* through Editorial Manager on 27 November 2026 (double-blind review, subscription route, no APC); the editor declined it on presentation grounds in December 2026. The manuscript number is not recorded in this public repository. The sources have since been revised (see `REVISION_NOTES.md`). **The committed PDFs are those of the submitted version**: rebuild them with the official template before any new submission.
 
 ## Contents
 

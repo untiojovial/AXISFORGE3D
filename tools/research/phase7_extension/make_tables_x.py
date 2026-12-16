@@ -143,6 +143,10 @@ def main():
             M.add(f'nx{k}Verdict', 'supported' if v['supported'] else 'not supported'); M.add(f'nx{k}Holm', pv(v['holm_p']))
             if 'gmean_ratio' in v:
                 M.add(f'nx{k}Eff', f(v['gmean_ratio'], 3)); M.add(f'nx{k}CI', ci(v['ci95'], 3))
+                # The ratio as a percentage change, for the abstract and the prose (0.45 -> 55% fewer; 0.998 -> 1.00).
+                M.add(f'nx{k}Reduction', f"{100*(1-v['gmean_ratio']):.0f}")
+                M.add(f'nx{k}ReductionCI', f"{100*(1-v['ci95'][1]):.0f}--{100*(1-v['ci95'][0]):.0f}")
+                M.add(f'nx{k}Short', f(v['gmean_ratio'], 2)); M.add(f'nx{k}ShortCI', f"{v['ci95'][0]:.2f}--{v['ci95'][1]:.2f}")
             else:
                 M.add(f'nx{k}Eff', pp(v['difference'])); M.add(f'nx{k}CI', ci(v['tango_ci95'], 1, 100))
                 M.add(f'nx{k}Newcombe', ci(v['newcombe_ci95'], 1, 100)); M.add(f'nx{k}Fav', v['x_only']); M.add(f'nx{k}Unfav', v['y_only'])
