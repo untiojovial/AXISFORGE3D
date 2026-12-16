@@ -1,6 +1,7 @@
 %% Supplementary material. Every number is a macro from tables/numbers.tex, tables/numbers_x.tex or a generated table.
 \documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
-\usepackage{graphicx,booktabs,amsmath,amssymb,url}
+\usepackage{graphicx,booktabs,amsmath,amssymb,url,array,tabularx}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \input{tables/numbers}
 \input{tables/numbers_x}
 \providecommand{\anonymous}{0}
@@ -77,7 +78,13 @@ Table~\ref{tab:s-devmethods} gives the development results of every fused order 
 
 \textbf{Statistical audit of P2.} The pre-specified test (z with the sample SD of paired differences) gave a lower 97.5\% limit just above the $-5$-point margin. With \auditDiscFav{} favourable and \auditDiscUnfav{} unfavourable discordant objects, Tango's score test gives $p=\auditTangoP$ and CI \auditTangoCI{} points; Newcombe's hybrid score interval (method 10) gives \auditNewcombeCI. Changing one favourable object to ``neither'' gives $p=\auditFragP$. The pre-specified result is kept as the confirmatory result, and the discrepancy is reported in the main text. Holm-adjusted P1 with full precision: \auditPoneHolm{} (it had been stored as 0). The corrections register (A--H) also fixes: S6 described for the evaluation set where it was not measured; P3 described as equal efficiency instead of non-inferiority; non-significant results read as no effect; the fallback bound described as a cost bound; denominators; and ``pre-registered'' used for a Git freeze.
 
-Every primary and secondary hypothesis of the first confirmation, with its test, interval type and decision, is listed in Table~4 of the article.
+The primary hypotheses of the first confirmation are in Table~4 of the article; the secondary family is in Table~\ref{tab:s-sec1}.
+
+\begin{table}[h]
+\caption{First confirmation, secondary hypotheses (220 viable objects; S6 timed the earlier two-process implementation on \timeObjects{} objects). Columns, superscripts and notation as in Table~4 of the article: $b$ paired bootstrap interval, $z$ normal-approximation limit that decides a non-inferiority hypothesis; adjusted $p$ by Holm within the family.}\label{tab:s-sec1}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\input{tables/tab_hyp_first_secondary}
+\end{table}
 
 
 \begin{table}[h]
@@ -122,6 +129,12 @@ The tree ensembles are exported to JSON with every threshold and leaf value stor
 GPD (official code, unmodified, CPU) scores each catalogue candidate converted to a GPD hand pose on a point cloud rendered from the part; the adapter is a small C++ program that calls GPD's own classifier. GPD's hand geometry is its own, not the 80~mm jaw. GPD's shadow computation draws random points (\texttt{std::random\_device}), so two runs on the same input differ: on \gpdVarObjects{} development parts the median score correlation between runs was \gpdVarCorr{} and the first viable grasp changed in all of them. On the \gpdDevObjects{} development parts, GPD+gate had an $N_F$ ratio of \gpdVsMzeroNF{} to M0 (95\% CI \gpdVsMzeroNFCI), and the load tolerance of its first grasps differed from M0's by \gpdVsMzeroLoad{} \gpdVsMzeroLoadCI{} points and from Joint's by \gpdVsJointLoad{} \gpdVsJointLoadCI. The exploratory scoring of the EGAD objects of the first confirmation was stopped after 21 of 255 objects and is not reported. Dex-Net 2.0 was not run: the pretrained GQ-CNN models linked from the official repository could not be downloaded (all seven links returned HTTP 404 when accessed on 26 November 2026), and retraining it would test a re-implementation rather than the published model. Contact-GraspNet was not run: its official implementation relies on custom CUDA operators and requires an NVIDIA GPU, which was not available in our computing environment. No re-implementation and no weights from unofficial sources were used.
 
 \section{Second confirmation: additional results}
+
+\begin{table}[h]
+\caption{Second confirmation, secondary hypotheses (151 viable objects). Notation as in Table~5 of the article: $T$ Tango score interval; adjusted $p$ by Holm within the family.}\label{tab:s-sec2}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\input{tables/tab_hyp_second_secondary}
+\end{table}
 
 Rates of every method on the \nxViable{} viable objects: $N_F$ \nxNFMzero{} (M0), \nxNFMone{} (M1), \nxNFJhist{} (Joint), \nxNFX{} (X), \nxNFGPD{} (GPD+gate); robust \nxRobMzero, \nxRobMone, \nxRobJhist, \nxRobX, \nxRobGPD\%; all three torsions \nxAllMzero, \nxAllMone, \nxAllJhist, \nxAllX\%; load tolerant \nxLoadMzero, \nxLoadMone, \nxLoadJhist, \nxLoadX, \nxLoadGPD\%. Timing: median cold time \nxTimeMzero~s (M0) and \nxTimeX~s (X), 95th percentiles \nxTimeMzeroPninetyfive{} and \nxTimeXPninetyfive~s; median load average before each object \nxLoadBefore. Full per-object outputs, the freeze record and the stage logs are in the repository\anon{.}{ (\texttt{research/phase7\_extension}).}
 
