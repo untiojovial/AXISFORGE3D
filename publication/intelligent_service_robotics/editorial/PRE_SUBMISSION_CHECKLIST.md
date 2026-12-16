@@ -30,7 +30,7 @@ Checked on the editorial branch with the local build (older public `sn-jnl.cls`)
 | Item | Status |
 |---|---|
 | Choose the target journal and apply its author guidelines (length, abstract limit, reference style, anonymisation rules) | ⚠️ |
-| Rebuild with the official Springer Nature template (or the target journal's) and re-inspect every page | ⚠️ (❌ here: the official class is not downloadable from this environment) |
+| Rebuild with the official Springer Nature template and re-inspect every page | ✅ done (19 + 13 pages); ⚠️ repeat with the target journal's template if it is not Springer Nature |
 | Rewrite `cover_letter.md` for the target journal | ⚠️ |
 | Set the commit of the revised version in Code availability and `title_page.tex` | ⚠️ |
 | Decide on the third-person thesis citation in the anonymous copy | ⚠️ |

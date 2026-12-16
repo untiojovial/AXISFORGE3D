@@ -46,6 +46,16 @@ gives the file, key and transform of each. They fall into four kinds:
 The hypothesis tables (`tab_hyp_first.tex`, `tab_hyp_second.tex`) copy the stored estimates, intervals, limits,
 p-values and decisions; the decisions are the stored `supported` flags, not recomputed.
 
+## 3b. The figure of real objects reproduces the archive
+
+`tools/editorial/make_egad_figure.py` rebuilt four second-confirmation objects from the EGAD training archive (SHA-256
+equal to the frozen `egad_archives.sha256`) with the protocol's own build script, and asserts, before rendering, that
+each model and cell digest equals `confirmation_x/built.json` and that the planner reproduces the catalogue size, the
+candidates examined and the returned grasp of M0 and X recorded in `confirmation_x/orders.json.gz`. All assertions
+passed (`figures/fig_egad/record.json`). The robustness labels are read from the archived trials, not re-simulated;
+the rendered frames come from a re-run of the nominal trial and agree with the archive (the grasps that drop the part
+in the archived nominal trial, both of X17's, drop it in the frames too).
+
 ## 4. Text versus results
 
 Every number in the running text is a macro; `CLAIM_TRACEABILITY_MATRIX.csv` lists all 316 uses of 245 macros

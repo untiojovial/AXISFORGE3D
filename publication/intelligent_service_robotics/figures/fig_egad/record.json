@@ -1,0 +1,73 @@
+{
+ "rule": "viable second-confirmation objects whose returned grasp differs between M0 and X; the four with the most candidates examined by M0",
+ "objects": [
+  {
+   "name": "egad_Q05",
+   "position": 370,
+   "candidates": 1640,
+   "gate_passed": 1162,
+   "m0": {
+    "examined": 149,
+    "grasp": "surface 0 across 5",
+    "robust": false
+   },
+   "x": {
+    "examined": 1,
+    "grasp": "surface 0 across 5 flipped",
+    "robust": false
+   },
+   "checks": "model and cell SHA-256 = built.json; candidates, examined and returned grasp = orders.json.gz"
+  },
+  {
+   "name": "egad_R11",
+   "position": 446,
+   "candidates": 1314,
+   "gate_passed": 1016,
+   "m0": {
+    "examined": 115,
+    "grasp": "surface 11 across 4 shallow",
+    "robust": false
+   },
+   "x": {
+    "examined": 1,
+    "grasp": "surface 10 across 7 flipped",
+    "robust": true
+   },
+   "checks": "model and cell SHA-256 = built.json; candidates, examined and returned grasp = orders.json.gz"
+  },
+  {
+   "name": "egad_J06",
+   "position": 423,
+   "candidates": 1160,
+   "gate_passed": 1010,
+   "m0": {
+    "examined": 109,
+    "grasp": "surface 23 across 7",
+    "robust": true
+   },
+   "x": {
+    "examined": 1,
+    "grasp": "surface 22 across 7",
+    "robust": true
+   },
+   "checks": "model and cell SHA-256 = built.json; candidates, examined and returned grasp = orders.json.gz"
+  },
+  {
+   "name": "egad_X17",
+   "position": 448,
+   "candidates": 1152,
+   "gate_passed": 480,
+   "m0": {
+    "examined": 73,
+    "grasp": "surface 39 onto 2",
+    "robust": false
+   },
+   "x": {
+    "examined": 1,
+    "grasp": "surface 13 onto 2",
+    "robust": false
+   },
+   "checks": "model and cell SHA-256 = built.json; candidates, examined and returned grasp = orders.json.gz"
+  }
+ ]
+}

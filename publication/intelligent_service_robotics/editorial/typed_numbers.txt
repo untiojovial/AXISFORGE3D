@@ -43,10 +43,11 @@ confirmation.tex:17: 0.02~m
 confirmation.tex:27: 80~mm
 confirmation_x.tex:19: 95\%
 confirmation_x.tex:19: 95\%
-confirmation_x.tex:21: 95\%
-confirmation_x.tex:21: 0.001~m
-confirmation_x.tex:26: 95\%
-confirmation_x.tex:29: 95\%
-confirmation_x.tex:29: 2\%
-confirmation_x.tex:37: 95\%
+confirmation_x.tex:24: 100~mm
+confirmation_x.tex:27: 95\%
+confirmation_x.tex:27: 0.001~m
+confirmation_x.tex:32: 95\%
+confirmation_x.tex:35: 95\%
+confirmation_x.tex:35: 2\%
+confirmation_x.tex:43: 95\%
 discussion.tex:16: 80~mm

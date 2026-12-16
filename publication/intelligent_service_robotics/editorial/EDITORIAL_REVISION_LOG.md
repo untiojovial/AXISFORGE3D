@@ -52,8 +52,16 @@ result remains in the article or the supplement.
 | `tools/editorial/` (new) | `protected_hashes.py`, `make_editorial.py`, `trace_claims.py`, `check_references.py` |
 | PDFs | Rebuilt (older public class, see audit E27); originals in `original_pdfs/` |
 
+## Second pass (after an external review of the revision)
+
+| Change | Problems |
+|---|---|
+| Hypothesis tables split: primary families in the article (`tab_hyp_first.tex`, `tab_hyp_second.tex`, `\small`), secondary families in Online Resource 1 (`*_secondary.tex`, Tables S3 and S6); text and captions point to them | E18 |
+| New Fig. 3 (`fig_egad.tex`, generated): four real EGAD objects of the second confirmation with their catalogues and the grasps of M0 and X, rendered with MuJoCo from the experiment's scene and control schedule. Selection rule: viable objects whose returned grasp differs between M0 and X, the four with the most candidates examined by M0. The EGAD training archive was downloaded from the dataset's QUT record and matched `research/phase7/egad_archives.sha256`; each object was rebuilt with `egad_prepare.py` and matched the confirmation's model and cell digests; the planner reproduced catalogue size, candidates examined and returned grasp for both orders; robustness labels are read from the archived trials. Rendering-only additions: colours, lights, a white sky; the camera is fixed on the part's start position | E20 |
+| PDFs built with the official Springer Nature template (content 18782940 v12) | E27 |
+
 ## Build order
 
-`make_tables.py`, `make_tables_x.py`, `make_editorial.py`, `make_figures.py`, figures (`pdflatex` in `figures/`),
+`make_tables.py`, `make_tables_x.py`, `make_editorial.py`, `make_figures.py`, `make_egad_figure.py` (needs the EGAD training archive, the planner binary and MuJoCo with an offscreen GL backend), figures (`pdflatex` in `figures/`),
 then `supplementary` before `main` (the article reads the supplement's table and figure numbers through `xr`), and
 the same for the anonymous pair. See `README.md`.

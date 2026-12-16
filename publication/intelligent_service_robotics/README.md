@@ -1,6 +1,6 @@
 # Manuscript package — Intelligent Service Robotics (Springer)
 
-**Status: declined without review by *Intelligent Service Robotics* (December 2026); editorially revised, not resubmitted.** Submitted on 27 November 2026 through Editorial Manager (double-blind). The editor objected to the presentation (abstract, numerical results, notation), not the science. The revision is documented in `editorial/` (audit, revision log, claim traceability matrix, scientific invariance report, reference check, pre-submission checklist, open issues); the submitted PDFs are kept in `editorial/original_pdfs/`. The PDFs in this folder are the revised version, built with an older public copy of the template: rebuild with the official one before any submission (`editorial/FINAL_REPORT_PENDING_ISSUES.md`).
+**Status: declined without review by *Intelligent Service Robotics* (December 2026); editorially revised, not resubmitted.** Submitted on 27 November 2026 through Editorial Manager (double-blind). The editor objected to the presentation (abstract, numerical results, notation), not the science. The revision is documented in `editorial/` (audit, revision log, claim traceability matrix, scientific invariance report, reference check, pre-submission checklist, open issues); the submitted PDFs are kept in `editorial/original_pdfs/`. The PDFs in this folder are the revised version, built with the official Springer Nature template (not redistributed; see Template below).
 
 ## Contents
 
@@ -41,7 +41,9 @@ python tools/research/phase7_extension/make_tables_x.py --out publication/intell
 python tools/editorial/make_editorial.py --out publication/intelligent_service_robotics      # numbers_ed.tex, hypothesis tables, Fig. 2 and 4 data
 python tools/research/phase7/make_figures.py --results research/phase7/results --out publication/intelligent_service_robotics/figures
 python tools/research/phase7_extension/make_figures_x.py --out publication/intelligent_service_robotics/figures
-(cd publication/intelligent_service_robotics/figures && for f in fig_overview fig_search fig_effects fig_time; do pdflatex $f; done)
+# Fig. 3: real EGAD objects (needs the EGAD training archive, the planner binary and MuJoCo with EGL)
+MUJOCO_GL=egl python tools/editorial/make_egad_figure.py --egad EGAD_DIR --binary target/release/axisforge --work /tmp/egadfig --out publication/intelligent_service_robotics/figures
+(cd publication/intelligent_service_robotics/figures && for f in fig_overview fig_search fig_effects fig_time fig_egad; do pdflatex $f; done)
 cd publication/intelligent_service_robotics
 # Online Resource 1 first: the article reads its table and figure numbers through the xr package.
 for d in supplementary main supplementary_anonymous main_anonymous; do
