@@ -3,13 +3,16 @@
 Research history of AxisForge3D's learned grasp-candidate ordering. Engineering history is in Git. Every
 result listed here stays in the repository unchanged, negative ones included.
 
-## Desk rejection and presentation revision (2026-12-16)
+## Desk rejection and editorial revision (2026-12-16)
 
 *Intelligent Service Robotics* declined the manuscript without review on presentation grounds: unexplained
-expressions and numbers in the abstract and unusual notation in the equations. The abstract was rewritten
-without formulas, the notation of Eqs. (1)-(3) was defined and made consistent, and effects are reported as
-percentage reductions with named confidence intervals (new generated macros; no result changed). Details in
-`publication/intelligent_service_robotics/REVISION_NOTES.md`.
+expressions and numbers in the abstract, ambiguous numerical results and unusual equation notation. The
+presentation was revised without changing any scientific artifact (368 protected files byte-identical to
+`b8768bf`): new abstract; a problem-formulation section; notation that matches the frozen code (the gate includes
+jaw clearance and grip force; the fused order is the implemented weighted sum; the centring term is clipped and
+min–max normalised); the fallback as a proposition with proof; generated hypothesis tables for both
+confirmations; two new data figures; an anonymised copy without repository identifiers; references checked
+against Crossref. Records in `publication/intelligent_service_robotics/editorial/`.
 
 ## Repository renamed (2026-11-27)
 
