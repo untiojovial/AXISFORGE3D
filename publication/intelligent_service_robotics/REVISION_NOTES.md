@@ -18,7 +18,7 @@ presentation grounds only (no comment on the science):
 ("at most twice as many candidates as the better of the two orders"); effects are given as percentage
 reductions in examined candidates (39% and 55%) with the confidence interval named; the time result as a ratio
 with its 95% confidence interval named; "viable objects" replaced by "objects with a feasible grasp".
-245 words.
+248 words (the usual Springer limit is 250).
 
 **Notation and equations** (`main.tex`, `confirmation.tex`).
 
