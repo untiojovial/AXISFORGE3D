@@ -18,9 +18,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-METHOD = {'M0': ('#f47230', 'o', 'M0 original'), 'M1': ('#00b894', 's', 'M1 learned P(F)'),
-          'M4': ('#f2a600', '^', 'M4 P(F)+centring'), 'M9': ('#ee7fac', 'D', 'M9 P(F)·P(H|F)'),
-          'Joint': ('#257de0', 'P', 'FORTIS-R Joint')}
+METHOD = {'M0': ('#f47230', 'o', 'M0 (original order)'), 'M1': ('#00b894', 's', r'M1 ($\tilde p$)'),
+          'M4': ('#f2a600', '^', r'M4 ($\tilde p$, centring)'), 'M9': ('#ee7fac', 'D', r'M9 ($\tilde p\,\hat r$)'),
+          'Joint': ('#257de0', 'P', 'Joint')}
 INK, INK2, GRID = '#191919', '#666666', '#e6e6e6'
 plt.rcParams.update({'font.family': ['Liberation Sans', 'DejaVu Sans'], 'font.size': 8, 'mathtext.fontset': 'custom',
                      'mathtext.it': 'Liberation Sans:italic', 'mathtext.rm': 'Liberation Sans', 'axes.edgecolor': INK2, 'axes.labelcolor': INK,

@@ -212,7 +212,7 @@ def main():
     # development table on the 151 dynamic parts: v3 labels, identical population for every row
     rows = [('M0 (original planner)', o['M0']), ('M1 (learned feasibility)', o['M1']), ('Joint (first confirmation)', o['Joint']),
             ('Joint-multi (X)', o['Joint-multi'])]
-    tab = ['\\begin{tabular}{lrrrr}', '\\toprule', 'Order & $N_F$ & Robust & All 3 torsions & Load \\\\', '\\midrule']
+    tab = ['\\begin{tabular}{lrrrr}', '\\toprule', 'Order & \\begin{tabular}[b]{@{}r@{}}Examined\\\\candidates, GM\\end{tabular} & Robust (\\%) & \\begin{tabular}[b]{@{}r@{}}Robust at all\\\\three torsions (\\%)\\end{tabular} & \\begin{tabular}[b]{@{}r@{}}Load\\\\tolerant (\\%)\\end{tabular} \\\\', '\\midrule']
     for name, r in rows:
         tab.append(f"{name} & {f(r['N_F_gmean'])} & {pp(r['robust_y_std'])} & {pp(r['robust_y_all3'])} & {pp(r['load'])} \\\\")
     g = gp['GPD+gate']

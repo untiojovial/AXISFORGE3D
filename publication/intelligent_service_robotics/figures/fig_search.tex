@@ -1,0 +1,56 @@
+%% Fig. 2 of the article: share of objects whose first viable candidate is found within k examined candidates,
+%% for both confirmations. Data: fig_search_1.dat and fig_search_2.dat, written from the stored per-object orders by
+%% tools/editorial/make_editorial.py (research/phase7/results/confirmation_orders.json,
+%% research/phase7_extension/results/confirmation_x/orders.json.gz). Denominator: all objects of each set,
+%% including those without a viable candidate. Built at the text width of the template (two panels), Helvetica 8 pt.
+\documentclass[border=1.5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{sansmath}
+\usepackage{pgfplots}
+\usetikzlibrary{calc}
+\pgfplotsset{compat=1.18}
+\definecolor{orig}{RGB}{0,0,0}
+\definecolor{mone}{RGB}{230,159,0}
+\definecolor{learned}{RGB}{0,114,178}
+\definecolor{hyb}{RGB}{204,121,167}
+\begin{document}
+\sansmath\fontsize{8}{9.6}\selectfont
+\begin{tikzpicture}
+\pgfplotsset{
+  srch/.style={scale only axis, width=62mm, height=38mm, xmin=1, xmax=1000, ymin=40, ymax=80,
+    xtick={1,10,100,1000}, xticklabels={1,10,100,1000}, ytick={40,50,60,70,80},
+    tick label style={font=\sansmath\fontsize{8}{9}\selectfont}, label style={font=\sansmath\fontsize{8}{9}\selectfont},
+    axis line style={black!70, line width=0.4pt}, grid=major, grid style={black!12, line width=0.4pt},
+    every tick/.style={black!70, line width=0.4pt}, xlabel={Examined candidates $k$ (log scale)},
+    title style={font=\sansmath\fontsize{8}{9}\selectfont, yshift=-1pt}},
+  m0/.style={const plot, line width=0.9pt, color=orig},
+  m1/.style={const plot, line width=0.9pt, color=mone, densely dashed},
+  ml/.style={const plot, line width=1.1pt, color=learned},
+  mh/.style={const plot, line width=0.9pt, color=hyb, densely dotted},
+}
+\begin{axis}[srch, xmode=log, name=a, ylabel={Objects with a grasp within $k$ (\%)},
+    title={Confirmation 1 (learned order: Joint)}]
+  \addplot[m0] table[x=k, y=M0] {fig_search_1.dat};
+  \addplot[m1] table[x=k, y=M1] {fig_search_1.dat};
+  \addplot[ml] table[x=k, y=Joint] {fig_search_1.dat};
+  \addplot[mh] table[x=k, y=hybrid] {fig_search_1.dat};
+\end{axis}
+\node[anchor=north west, inner sep=0pt, font=\fontsize{8}{9}\selectfont\bfseries] at ([xshift=-11mm,yshift=4mm]a.north west) {a};
+\begin{axis}[srch, xmode=log, name=b, at={(a.south east)}, anchor=south west, xshift=12mm,
+    title={Confirmation 2 (learned order: X)}]
+  \addplot[m0] table[x=k, y=M0] {fig_search_2.dat};
+  \addplot[m1] table[x=k, y=M1] {fig_search_2.dat};
+  \addplot[ml] table[x=k, y=X] {fig_search_2.dat};
+  \addplot[mh] table[x=k, y=hybrid] {fig_search_2.dat};
+\end{axis}
+\node[anchor=north west, inner sep=0pt, font=\fontsize{8}{9}\selectfont\bfseries] at ([xshift=-4mm,yshift=4mm]b.north west) {b};
+\node[anchor=north, inner sep=0pt] at ([yshift=-9mm]$(a.south east)!0.5!(b.south west)$) {%
+  \tikz{\draw[orig, line width=0.9pt] (0,0) -- (4mm,0);}~Original order (M0)\quad
+  \tikz{\draw[mone, line width=0.9pt, densely dashed] (0,0) -- (4mm,0);}~Learned feasibility (M1)\quad
+  \tikz{\draw[learned, line width=1.1pt] (0,0) -- (4mm,0);}~Learned order (Joint, X)\quad
+  \tikz{\draw[hyb, line width=0.9pt, densely dotted] (0,0) -- (4mm,0);}~Round robin with M0};
+\end{tikzpicture}
+\end{document}

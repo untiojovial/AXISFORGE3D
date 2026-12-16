@@ -5,10 +5,12 @@
 \input{tables/numbers_x}
 \providecommand{\anonymous}{0}
 \newcommand{\anon}[2]{\ifnum\anonymous=1 #1\else #2\fi}
+% Repository file names and commit identifiers would identify the author in the anonymised copy.
+\newcommand{\repo}[1]{\anon{a repository file (name withheld for review)}{\texttt{#1}}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
 \begin{document}
-\title{Online Resource 1. Supplementary material for ``Learned Grasp Candidate Ordering with Feasibility Priors and Bounded Fallback: Two Prospective Confirmations in Simulation'', \emph{Intelligent Service Robotics}}
+\title{Online Resource 1. Supplementary material for ``Learned Grasp Candidate Ordering with Feasibility Priors and Bounded Fallback: Two Prospective Confirmations in Simulation''}
 \ifnum\anonymous=1
 \author{\fnm{Anonymous author}}
 \affil{\orgname{Withheld for double-blind review}}
@@ -16,7 +18,7 @@
 \author*{\fnm{Eduardo} \sur{P\'erez Gonz\'alez}}\email{eduperez2000g@gmail.com}
 \affil*{\orgname{Independent Researcher}, \orgaddress{\city{Zaragoza}, \country{Spain}}}
 \fi
-\abstract{Protocols, deviations and execution records of both confirmations; physics sensitivity and the articulated-arm replication; the representation benchmark; secondary confirmatory results; the statistical audit of the first confirmation; the native implementation and its benchmark; GPD details; exploratory analyses that support no claim. Source files: research/phase7 and research/phase7\_extension of the project repository.}
+\abstract{Protocols, deviations and execution records of both confirmations; physics sensitivity and the articulated-arm replication; the representation benchmark; secondary confirmatory results; the statistical audit of the first confirmation; the native implementation and its benchmark; GPD details; exploratory analyses that support no claim. Source files: \anon{the project repository (location withheld for review)}{research/phase7 and research/phase7\_extension of the project repository}.}
 \maketitle
 
 \section{Physics sensitivity and articulated replication}
@@ -55,17 +57,28 @@ Gradient boosting (L0), logistic regression and a three-branch MLP (candidate, g
 \caption{Development: $N_F$ ratios between representation variants (geometric mean over the \repViable{} parts with a viable candidate, out of fold, 95\% bootstrap CIs, unadjusted).}\label{fig:s-rep}
 \end{figure}
 
+\textbf{Moved from the article.} Gradient boosting on the 19 candidate features was the best representation ($N_F$ \repNFLzero{} over the \repViable{} parts with a viable candidate, AUC \repAUCLzero). None of the visual variants to which the pre-declared development rule was applied met it; the best visual variant, a linear DINOv3 branch, met it only on unadjusted intervals and against a permuted control added after its result was seen, and went to the first confirmation as a secondary hypothesis (S7), which was not supported.
+
+\section{Development: earlier fusions and negative transfer}
+
+Table~\ref{tab:s-devmethods} gives the development results of every fused order under both the earlier (v2) and the corrected (v3) simulation criteria. The learned orders were worse than the original on few parts but sometimes by a lot: M1 on \devNegMone{} parts (worst ratio \devWorstMone), Joint on \devNegJoint{} (worst \devWorstJoint). Interleaving Joint with M0 capped the worst ratio at \devHybridWorst{} with a geometric-mean $N_F$ of \devHybridNF.
+
+\begin{table}[h]
+\caption{Development (\devParts{} parts with dynamic labels, out of fold): geometric-mean number of examined candidates on viable parts and the percentage of returned grasps that are robust or load tolerant under the corrected (v3) and the earlier (v2) criteria; torsion 0.005~m. Notation as in Sect.~4 of the article.}\label{tab:s-devmethods}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\input{tables/tab_dev_methods}
+\end{table}
+
 \section{First confirmation: protocol, secondary results and audit}\label{sec:s-conf1}
 
-\textbf{Freeze and deviations.} The development protocol was committed before the development experiments; the confirmatory protocol, the hypotheses, the frozen models and the test manifest were committed together (commit \texttt{de22a8a}) before any confirmatory object was planned, with SHA-256 digests in \texttt{PHASE7\_MODEL\_FREEZE.json} (a Git freeze, not signatures). Disclosed deviations: (D1) the cells of two primary objects (positions 0 and 1) were built, geometry only, during pipeline development; (D2) the H5 target became the linear-branch variant L10 and its controls were added after L10's development result; (D3) load tolerance was moved from the primary to the secondary family after the articulated development pilot; (D4) the collision decomposition settings were chosen on excluded objects (positions 500--502). The container restarted once during the physics stage; stages write one file per completed object and the run was resumed with the same frozen code and inputs. No object was re-run because of its outcome.
+\textbf{Freeze and deviations.} The development protocol was committed before the development experiments; the confirmatory protocol, the hypotheses, the frozen models and the test manifest were committed together\anon{}{ (commit \texttt{de22a8a})} before any confirmatory object was planned, with SHA-256 digests in \repo{PHASE7\_MODEL\_FREEZE.json} (a Git freeze, not signatures). Disclosed deviations: (D1) the cells of two primary objects (positions 0 and 1) were built, geometry only, during pipeline development; (D2) the H5 target became the linear-branch variant L10 and its controls were added after L10's development result; (D3) load tolerance was moved from the primary to the secondary family after the articulated development pilot; (D4) the collision decomposition settings were chosen on excluded objects (positions 500--502). The container restarted once during the physics stage; stages write one file per completed object and the run was resumed with the same frozen code and inputs. No object was re-run because of its outcome.
+
+\textbf{Evaluation set.} On the \evalViable{} viable of the \evalObjects{} EGAD evaluation-set objects (reported separately, not part of either family), Joint needed \evalNFJoint{} candidates against \evalNFMzero{} for the original order, with the same observed robustness rate (\evalRobustJoint\% and \evalRobustMzero\%; not tested).
 
 \textbf{Statistical audit of P2.} The pre-specified test (z with the sample SD of paired differences) gave a lower 97.5\% limit just above the $-5$-point margin. With \auditDiscFav{} favourable and \auditDiscUnfav{} unfavourable discordant objects, Tango's score test gives $p=\auditTangoP$ and CI \auditTangoCI{} points; Newcombe's hybrid score interval (method 10) gives \auditNewcombeCI. Changing one favourable object to ``neither'' gives $p=\auditFragP$. The pre-specified result is kept as the confirmatory result, and the discrepancy is reported in the main text. Holm-adjusted P1 with full precision: \auditPoneHolm{} (it had been stored as 0). The corrections register (A--H) also fixes: S6 described for the evaluation set where it was not measured; P3 described as equal efficiency instead of non-inferiority; non-significant results read as no effect; the fallback bound described as a cost bound; denominators; and ``pre-registered'' used for a Git freeze.
 
-\begin{table}[h]
-\caption{First confirmation, secondary hypotheses (Holm within the family, one-sided $\alpha=0.025$). Effects are paired differences (percentage points) or $N_F$/cost ratios with 95\% CIs.}\label{tab:s-sec}
-\centering\scriptsize\setlength{\tabcolsep}{3pt}
-\input{tables/tab_conf_secondary}
-\end{table}
+Every primary and secondary hypothesis of the first confirmation, with its test, interval type and decision, is listed in Table~4 of the article.
+
 
 \begin{table}[h]
 \caption{First confirmation, EGAD primary set: geometric-mean $N_F$ (viable objects), Success@1 and Success@10 over all objects, and v3 rates on viable objects with dynamics.}\label{tab:s-confmethods}
@@ -110,11 +123,11 @@ GPD (official code, unmodified, CPU) scores each catalogue candidate converted t
 
 \section{Second confirmation: additional results}
 
-Rates of every method on the \nxViable{} viable objects: $N_F$ \nxNFMzero{} (M0), \nxNFMone{} (M1), \nxNFJhist{} (Joint), \nxNFX{} (X), \nxNFGPD{} (GPD+gate); robust \nxRobMzero, \nxRobMone, \nxRobJhist, \nxRobX, \nxRobGPD\%; all three torsions \nxAllMzero, \nxAllMone, \nxAllJhist, \nxAllX\%; load tolerant \nxLoadMzero, \nxLoadMone, \nxLoadJhist, \nxLoadX, \nxLoadGPD\%. Timing: median cold time \nxTimeMzero~s (M0) and \nxTimeX~s (X), 95th percentiles \nxTimeMzeroPninetyfive{} and \nxTimeXPninetyfive~s; median load average before each object \nxLoadBefore. Full per-object outputs, the freeze record and the stage logs are in research/phase7\_extension.
+Rates of every method on the \nxViable{} viable objects: $N_F$ \nxNFMzero{} (M0), \nxNFMone{} (M1), \nxNFJhist{} (Joint), \nxNFX{} (X), \nxNFGPD{} (GPD+gate); robust \nxRobMzero, \nxRobMone, \nxRobJhist, \nxRobX, \nxRobGPD\%; all three torsions \nxAllMzero, \nxAllMone, \nxAllJhist, \nxAllX\%; load tolerant \nxLoadMzero, \nxLoadMone, \nxLoadJhist, \nxLoadX, \nxLoadGPD\%. Timing: median cold time \nxTimeMzero~s (M0) and \nxTimeX~s (X), 95th percentiles \nxTimeMzeroPninetyfive{} and \nxTimeXPninetyfive~s; median load average before each object \nxLoadBefore. Full per-object outputs, the freeze record and the stage logs are in the repository\anon{.}{ (\texttt{research/phase7\_extension}).}
 
 \section{Related work: extended comparison}
 
-Table~\ref{tab:s-sota} extends Table~1 of the article. Each cell records what the version of the paper we read reports; the section or table it rests on is listed in the repository file \texttt{research/phase7\_extension/STATE\_OF\_THE\_ART\_MATRIX.md}. Symbols: \checkmark{} reported; $\circ$ partly (for example a ranking by an analytic metric rather than a learned one, a success or quality score rather than a robustness measure, robustness to pose noise only, a next-best fallback without a bound, or planner calls instead of time); -- not reported in the version read, which is not evidence that the capability is absent; ? not verified in this review; n/a not applicable. For this study, the bound (Guar) is marked $\circ$ because it concerns the number of examined candidates only. ``Development only'' covers the components studied during development and not used by the final method: frozen foundation-model features (evaluated, no gain) and deep kernel learning and ADKF-IFT (studied through an ordering-ceiling analysis, not run). Bayesian optimisation belongs to \anon{an}{the author's} earlier thesis and is not part of this study. No number in this table is comparable across rows. Columns: Ord, learned order over a candidate set; Feas, learned feasibility; Dyn, physical or dynamic robustness in the ranking; MFr, several friction values; FB, fallback; Guar, mathematical guarantee; BO, Bayesian optimisation; DKL, deep kernel learning; Trf, transfer across objects, tasks or grippers; Time, time including the learned inference; Unseen, evaluation on objects not used for design; Sim, simulation; Real, real robot; Code, public code or data.
+Table~\ref{tab:s-sota} extends Table~1 of the article. Each cell records what the version of the paper we read reports; the section or table it rests on is listed in \repo{research/phase7\_extension/STATE\_OF\_THE\_ART\_MATRIX.md}. Symbols: \checkmark{} reported; $\circ$ partly (for example a ranking by an analytic metric rather than a learned one, a success or quality score rather than a robustness measure, robustness to pose noise only, a next-best fallback without a bound, or planner calls instead of time); -- not reported in the version read, which is not evidence that the capability is absent; ? not verified in this review; n/a not applicable. For this study, the bound (Guar) is marked $\circ$ because it concerns the number of examined candidates only. ``Development only'' covers the components studied during development and not used by the final method: frozen foundation-model features (evaluated, no gain) and deep kernel learning and ADKF-IFT (studied through an ordering-ceiling analysis, not run). Bayesian optimisation belongs to \anon{an}{the author's} earlier thesis and is not part of this study. No number in this table is comparable across rows. Columns: Ord, learned order over a candidate set; Feas, learned feasibility; Dyn, physical or dynamic robustness in the ranking; MFr, several friction values; FB, fallback; Guar, mathematical guarantee; BO, Bayesian optimisation; DKL, deep kernel learning; Trf, transfer across objects, tasks or grippers; Time, time including the learned inference; Unseen, evaluation on objects not used for design; Sim, simulation; Real, real robot; Code, public code or data.
 
 \begin{sidewaystable}
 \caption{Extended comparison with related work. $^\dagger$ preprint, not peer reviewed.}\label{tab:s-sota}
@@ -124,11 +137,11 @@ Table~\ref{tab:s-sota} extends Table~1 of the article. Each cell records what th
 
 \section{Exploratory analyses that support no claim}
 
-\textbf{Hyperparameter search.} An exploratory Optuna search (TPE, \optTrialsPerUnit{} trials per family and outer fold, \optTrials{} in all; one grouped inner hold-out; development data only) tuned the \optFamilies{} MLP families of the representation benchmark. No tuned family examined fewer candidates than the fixed-architecture MLP with the same inputs, where one exists ($N_F$ ratios \optFixedMin--\optFixedMax, no interval below 1), every tuned family examined more than gradient boosting (ratios \optLzeroMin--\optLzeroMax, every interval above 1), and no tuned visual family met the development rule. The negative result for frozen features and the advantage of gradient boosting are therefore not changed by a limited search; this does not show that no MLP could do better. The search was not used for any selection or confirmatory claim; design, execution and results are in \texttt{OPTUNA\_EXPLORATORY.md}, \texttt{optuna\_mlp.json} and \texttt{optuna\_contrasts.json}.
+\textbf{Hyperparameter search.} An exploratory Optuna search (TPE, \optTrialsPerUnit{} trials per family and outer fold, \optTrials{} in all; one grouped inner hold-out; development data only) tuned the \optFamilies{} MLP families of the representation benchmark. No tuned family examined fewer candidates than the fixed-architecture MLP with the same inputs, where one exists ($N_F$ ratios \optFixedMin--\optFixedMax, no interval below 1), every tuned family examined more than gradient boosting (ratios \optLzeroMin--\optLzeroMax, every interval above 1), and no tuned visual family met the development rule. The negative result for frozen features and the advantage of gradient boosting are therefore not changed by a limited search; this does not show that no MLP could do better. The search was not used for any selection or confirmatory claim; design, execution and results are in the repository\anon{.}{ (\texttt{OPTUNA\_EXPLORATORY.md}, \texttt{optuna\_mlp.json} and \texttt{optuna\_contrasts.json}).}
 
-\textbf{Articulated replication, second version.} An updated articulated-arm run on the development first grasps is reported in \texttt{articulated2\_development.json}; it is not calibrated and does not change any hypothesis.
+\textbf{Articulated replication, second version.} An updated articulated-arm run on the development first grasps is reported in \repo{articulated2\_development.json}; it is not calibrated and does not change any hypothesis.
 
-\textbf{Deep kernel learning and adaptation.} Given the ordering ceiling above, deep kernel learning, ADKF-IFT and few-shot adaptation were not run; the AxisForgeBO modules remain in the repository for other uses.
+\textbf{Deep kernel learning and adaptation.} Given the ordering ceiling above, deep kernel learning, ADKF-IFT and few-shot adaptation were not run; the Bayesian-optimisation modules remain in the repository for other uses.
 
 \bibliography{references}
 

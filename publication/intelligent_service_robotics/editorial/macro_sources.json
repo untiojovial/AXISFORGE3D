@@ -1,0 +1,254 @@
+{
+ "edObjectsTotal": {
+  "value": "500",
+  "source": "research/phase7/results/confirmation_results.json + research/phase7_extension/results/confirmation_x.json",
+  "key": "sets.primary.objects + counts.objects",
+  "transform": "sum"
+ },
+ "edViableTotal": {
+  "value": "371",
+  "source": "research/phase7/results/confirmation_results.json + research/phase7_extension/results/confirmation_x.json",
+  "key": "sets.primary.viable + counts.viable",
+  "transform": "sum"
+ },
+ "edObjectsOne": {
+  "value": "300",
+  "source": "research/phase7/results/confirmation_results.json",
+  "key": "sets.primary.objects",
+  "transform": ""
+ },
+ "edViableOne": {
+  "value": "220",
+  "source": "research/phase7/results/confirmation_results.json",
+  "key": "sets.primary.viable",
+  "transform": ""
+ },
+ "edObjectsTwo": {
+  "value": "200",
+  "source": "research/phase7_extension/results/confirmation_x.json",
+  "key": "counts.objects",
+  "transform": ""
+ },
+ "edViableTwo": {
+  "value": "151",
+  "source": "research/phase7_extension/results/confirmation_x.json",
+  "key": "counts.viable",
+  "transform": ""
+ },
+ "edTimedTwo": {
+  "value": "200",
+  "source": "research/phase7_extension/results/confirmation_x.json",
+  "key": "timed_objects",
+  "transform": ""
+ },
+ "edPoneRed": {
+  "value": "39.1",
+  "source": "research/phase7/results/confirmation_results.json",
+  "key": "sets.primary.primary['P1 ...'].ratio",
+  "transform": "100(1 - ratio)"
+ },
+ "edPoneRedLo": {
+  "value": "28.9",
+  "source": "research/phase7/results/confirmation_results.json",
+  "key": "sets.primary.primary['P1 ...'].ci95[1]",
+  "transform": "100(1 - upper limit)"
+ },
+ "edPoneRedHi": {
+  "value": "48.4",
+  "source": "research/phase7/results/confirmation_results.json",
+  "key": "sets.primary.primary['P1 ...'].ci95[0]",
+  "transform": "100(1 - lower limit)"
+ },
+ "edPoneRatio": {
+  "value": "0.609",
+  "source": "research/phase7/results/confirmation_results.json",
+  "key": "sets.primary.primary['P1 ...'].ratio",
+  "transform": ""
+ },
+ "edPoneCI": {
+  "value": "[0.516, 0.711]",
+  "source": "research/phase7/results/confirmation_results.json",
+  "key": "sets.primary.primary['P1 ...'].ci95",
+  "transform": "bootstrap 95% CI"
+ },
+ "edPoneTies": {
+  "value": "148",
+  "source": "research/phase7/results/confirmation_results.json",
+  "key": "sets.primary.primary['P1 ...'].ties",
+  "transform": ""
+ },
+ "edPoneFewer": {
+  "value": "58",
+  "source": "research/phase7/results/confirmation_results.json",
+  "key": "sets.primary.primary['P1 ...'].fewer",
+  "transform": ""
+ },
+ "edPoneMore": {
+  "value": "14",
+  "source": "research/phase7/results/confirmation_results.json",
+  "key": "sets.primary.primary['P1 ...'].more",
+  "transform": ""
+ },
+ "edConeRed": {
+  "value": "55.1",
+  "source": "research/phase7_extension/results/confirmation_x.json",
+  "key": "primary.C1.gmean_ratio",
+  "transform": "100(1 - ratio)"
+ },
+ "edConeRedLo": {
+  "value": "43.3",
+  "source": "research/phase7_extension/results/confirmation_x.json",
+  "key": "primary.C1.ci95[1]",
+  "transform": "100(1 - upper limit)"
+ },
+ "edConeRedHi": {
+  "value": "64.4",
+  "source": "research/phase7_extension/results/confirmation_x.json",
+  "key": "primary.C1.ci95[0]",
+  "transform": "100(1 - lower limit)"
+ },
+ "edCfourRatio": {
+  "value": "0.998",
+  "source": "research/phase7_extension/results/confirmation_x.json",
+  "key": "primary.C4.gmean_ratio",
+  "transform": ""
+ },
+ "edCfourLo": {
+  "value": "0.978",
+  "source": "research/phase7_extension/results/confirmation_x.json",
+  "key": "primary.C4.ci95[0]",
+  "transform": "t interval"
+ },
+ "edCfourHi": {
+  "value": "1.019",
+  "source": "research/phase7_extension/results/confirmation_x.json",
+  "key": "primary.C4.ci95[1]",
+  "transform": "t interval"
+ },
+ "edCtwoDiff": {
+  "value": "3.3",
+  "source": "research/phase7_extension/results/confirmation_x.json",
+  "key": "primary.C2.difference",
+  "transform": "percentage points"
+ },
+ "edCtwoLo": {
+  "value": "0.7",
+  "source": "research/phase7_extension/results/confirmation_x.json",
+  "key": "primary.C2.tango_ci95[0]",
+  "transform": "Tango score CI, pp"
+ },
+ "edCtwoHi": {
+  "value": "7.5",
+  "source": "research/phase7_extension/results/confirmation_x.json",
+  "key": "primary.C2.tango_ci95[1]",
+  "transform": "Tango score CI, pp"
+ },
+ "edPtwoDiff": {
+  "value": "$-$1.8",
+  "source": "research/phase7/results/confirmation_results.json",
+  "key": "sets.primary.primary['P2 ...'].difference",
+  "transform": "percentage points"
+ },
+ "edPtwoLower": {
+  "value": "$-$4.9",
+  "source": "research/phase7/results/confirmation_results.json",
+  "key": "sets.primary.primary['P2 ...'].lower_97_5",
+  "transform": "z-based one-sided 97.5% limit, pp"
+ },
+ "edCatMin": {
+  "value": "1116",
+  "source": "research/phase7/results/confirmation_orders.json + research/phase7_extension/results/confirmation_x/orders.json.gz",
+  "key": "rows[*].candidates",
+  "transform": "minimum over both primary sets"
+ },
+ "edCatMax": {
+  "value": "1706",
+  "source": "research/phase7/results/confirmation_orders.json + research/phase7_extension/results/confirmation_x/orders.json.gz",
+  "key": "rows[*].candidates",
+  "transform": "maximum"
+ },
+ "edCatMedian": {
+  "value": "1152",
+  "source": "research/phase7/results/confirmation_orders.json + research/phase7_extension/results/confirmation_x/orders.json.gz",
+  "key": "rows[*].candidates",
+  "transform": "median"
+ },
+ "edCatObjects": {
+  "value": "500",
+  "source": "research/phase7/results/confirmation_orders.json + research/phase7_extension/results/confirmation_x/orders.json.gz",
+  "key": "rows[*].candidates",
+  "transform": "objects with a catalogue"
+ },
+ "edHybridWorst": {
+  "value": "2.00",
+  "source": "research/phase7/results/confirmation_orders.json + research/phase7_extension/results/confirmation_x/orders.json.gz",
+  "key": "hybrid nf / min(learned nf, M0 nf)",
+  "transform": "maximum over viable objects"
+ },
+ "edTimeMzeroGeneration": {
+  "value": "361.1",
+  "source": "research/phase7_extension/results/confirmation_x/timing.json.gz",
+  "key": "[*].cold['M0'][*] generation",
+  "transform": "mean over objects of the per-object median of 3 cold runs, ms"
+ },
+ "edTimeMzeroLearned": {
+  "value": "0.0",
+  "source": "research/phase7_extension/results/confirmation_x/timing.json.gz",
+  "key": "[*].cold['M0'][*] learned",
+  "transform": "mean over objects of the per-object median of 3 cold runs, ms"
+ },
+ "edTimeMzeroSearch": {
+  "value": "155.1",
+  "source": "research/phase7_extension/results/confirmation_x/timing.json.gz",
+  "key": "[*].cold['M0'][*] search",
+  "transform": "mean over objects of the per-object median of 3 cold runs, ms"
+ },
+ "edTimeMzeroOther": {
+  "value": "12.2",
+  "source": "research/phase7_extension/results/confirmation_x/timing.json.gz",
+  "key": "[*].cold['M0'][*] other",
+  "transform": "mean over objects of the per-object median of 3 cold runs, ms"
+ },
+ "edTimeMzeroWall": {
+  "value": "528.4",
+  "source": "research/phase7_extension/results/confirmation_x/timing.json.gz",
+  "key": "[*].cold['M0'][*] wall",
+  "transform": "mean over objects of the per-object median of 3 cold runs, ms"
+ },
+ "edTimeXGeneration": {
+  "value": "362.1",
+  "source": "research/phase7_extension/results/confirmation_x/timing.json.gz",
+  "key": "[*].cold['X'][*] generation",
+  "transform": "mean over objects of the per-object median of 3 cold runs, ms"
+ },
+ "edTimeXLearned": {
+  "value": "9.1",
+  "source": "research/phase7_extension/results/confirmation_x/timing.json.gz",
+  "key": "[*].cold['X'][*] learned",
+  "transform": "mean over objects of the per-object median of 3 cold runs, ms"
+ },
+ "edTimeXSearch": {
+  "value": "141.3",
+  "source": "research/phase7_extension/results/confirmation_x/timing.json.gz",
+  "key": "[*].cold['X'][*] search",
+  "transform": "mean over objects of the per-object median of 3 cold runs, ms"
+ },
+ "edTimeXOther": {
+  "value": "15.0",
+  "source": "research/phase7_extension/results/confirmation_x/timing.json.gz",
+  "key": "[*].cold['X'][*] other",
+  "transform": "mean over objects of the per-object median of 3 cold runs, ms"
+ },
+ "edTimeXWall": {
+  "value": "527.5",
+  "source": "research/phase7_extension/results/confirmation_x/timing.json.gz",
+  "key": "[*].cold['X'][*] wall",
+  "transform": "mean over objects of the per-object median of 3 cold runs, ms"
+ },
+ "edTimeObjects": {
+  "value": "200",
+  "source": "research/phase7_extension/results/confirmation_x/timing.json.gz",
+  "key": "objects",
+  "transform": "count"
+ }
+}
